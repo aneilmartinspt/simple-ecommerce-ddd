@@ -26,6 +26,7 @@ bld/
 ## Test results
 TestResults/
 coverage/
+src/OrderManagement.Api/sqlite_data/
 *.coveragexml
 
 ## Secrets
