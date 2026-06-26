@@ -5,7 +5,8 @@
       "launchBrowser": true,
       "launchUrl": "swagger/index.html",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Data Source=sqlite_data/orders.db"
       },
       "applicationUrl": "https://localhost:53464;http://localhost:53465"
     },

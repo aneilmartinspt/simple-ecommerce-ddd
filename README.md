@@ -64,20 +64,31 @@ Swagger: `http://localhost:5000/swagger`
 
 ## Execução via Docker
 
-### Build e start
+### Build e start (padrao, volume nomeado)
 
 ```bash
-docker-compose up --build
+docker compose -f src/OrderManagement.Api/docker-compose.yml up --build
 ```
 
 A API estará disponível em `http://localhost:8080`.
 
 Swagger: `http://localhost:8080/swagger`
 
+### Build e start (desenvolvimento local, banco em pasta fisica)
+
+Use este modo para gerar o arquivo SQLite ao lado do compose em `src/OrderManagement.Api/sqlite_data`.
+
+```bash
+docker compose \
+  -f src/OrderManagement.Api/docker-compose.yml \
+  -f src/OrderManagement.Api/docker-compose.local.yml \
+  up --build
+```
+
 ### Parar
 
 ```bash
-docker-compose down
+docker compose -f src/OrderManagement.Api/docker-compose.yml down
 ```
 
 ## Endpoints
