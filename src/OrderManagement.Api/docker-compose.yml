@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: src/OrderManagement.Api/Dockerfile
+    container_name: order-management-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/orders.db
+      - JwtSettings__SecretKey=OrderManagement_SuperSecret_Key_For_JWT_2025_AtLeast32Chars!
+      - JwtSettings__Issuer=OrderManagement
+      - JwtSettings__Audience=OrderManagement
+      - JwtSettings__ExpirationMinutes=60
+    volumes:
+      - sqlite_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sqlite_data:
+    driver: local

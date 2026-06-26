@@ -3,10 +3,19 @@
     "OrderManagement.Api": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "swagger/index.html",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
       "applicationUrl": "https://localhost:53464;http://localhost:53465"
+    },
+    "Docker": {
+      "commandName": "Executable",
+      "executablePath": "docker-compose",
+      "commandLineArgs": "-f \"$(SolutionDir)docker-compose.yml\" up --build",
+      "workingDirectory": "$(SolutionDir)",
+      "launchBrowser": true,
+      "launchUrl": "http://localhost:8080/swagger/index.html"
     }
   }
 }
