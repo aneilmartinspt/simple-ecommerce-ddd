@@ -58,9 +58,9 @@ dotnet ef database update --project src/OrderManagement.Infrastructure --startup
 dotnet run --project src/OrderManagement.Api
 ```
 
-A API estará disponível em `http://localhost:5000`.
+A API estará disponível em `http://localhost:53465` (HTTP) e `https://localhost:53464` (HTTPS).
 
-Swagger: `http://localhost:5000/swagger`
+Swagger: `https://localhost:53464/swagger`
 
 ## Execução via Docker
 
@@ -169,7 +169,9 @@ Os testes unitários cobrem:
 - `CreateOrderCommandHandlerTests` — handler de criação de pedido
 - `CancelOrderCommandHandlerTests` — handler de cancelamento
 - `GetOrderByIdQueryHandlerTests` — handler de consulta por ID
+- `GetOrdersQueryHandlerTests` — handler de listagem paginada
 - `LoginCommandHandlerTests` — handler de autenticação
+- `AuthLoginIntegrationTests` — teste de integração via `WebApplicationFactory`
 
 ## Regras de Negócio
 

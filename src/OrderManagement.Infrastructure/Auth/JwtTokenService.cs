@@ -7,18 +7,11 @@ using OrderManagement.Application.Common.Interfaces;
 
 namespace OrderManagement.Infrastructure.Auth;
 
-public sealed class JwtTokenService : IJwtTokenService
+public sealed class JwtTokenService(IConfiguration configuration) : IJwtTokenService
 {
-    private readonly IConfiguration _configuration;
-
-    public JwtTokenService(IConfiguration configuration)
-    {
-        _configuration = configuration;
-    }
-
     public string GenerateToken(string email, string role)
     {
-        var jwtSettings = _configuration.GetSection("JwtSettings");
+        var jwtSettings = configuration.GetSection("JwtSettings");
         var secretKey = jwtSettings["SecretKey"] ?? throw new InvalidOperationException("JWT SecretKey is not configured.");
         var issuer = jwtSettings["Issuer"] ?? "OrderManagement";
         var audience = jwtSettings["Audience"] ?? "OrderManagement";

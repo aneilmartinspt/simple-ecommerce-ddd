@@ -26,11 +26,10 @@ public sealed class CreateOrderCommandHandlerTests
         var customerId = Guid.NewGuid();
         var command = new CreateOrderCommand(
             customerId,
-            new List<CreateOrderItemDto>
-            {
+            [
                 new("Product A", 2, 10.00m),
                 new("Product B", 1, 25.50m)
-            });
+            ]);
 
         _orderRepositoryMock
             .Setup(r => r.AddAsync(It.IsAny<Order>(), It.IsAny<CancellationToken>()))
@@ -56,7 +55,7 @@ public sealed class CreateOrderCommandHandlerTests
     {
         var command = new CreateOrderCommand(
             Guid.NewGuid(),
-            new List<CreateOrderItemDto>());
+            []);
 
         var act = async () => await _handler.Handle(command, CancellationToken.None);
 
@@ -68,10 +67,9 @@ public sealed class CreateOrderCommandHandlerTests
     {
         var command = new CreateOrderCommand(
             Guid.NewGuid(),
-            new List<CreateOrderItemDto>
-            {
+            [
                 new("Product X", 3, 15.00m)
-            });
+            ]);
 
         _orderRepositoryMock
             .Setup(r => r.AddAsync(It.IsAny<Order>(), It.IsAny<CancellationToken>()))

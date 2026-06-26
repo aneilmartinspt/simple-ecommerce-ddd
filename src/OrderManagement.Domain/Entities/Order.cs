@@ -5,7 +5,7 @@ namespace OrderManagement.Domain.Entities;
 
 public sealed class Order
 {
-    private readonly List<OrderItem> _items = new();
+    private readonly List<OrderItem> _items = [];
 
     public Guid Id { get; private set; }
     public Guid CustomerId { get; private set; }
@@ -56,7 +56,7 @@ public sealed class Order
             throw new InvalidOrderOperationException(
                 $"Only orders with status '{OrderStatus.Pending}' can be confirmed. Current status: '{Status}'.");
 
-        if (!_items.Any())
+        if (_items.Count == 0)
             throw new InvalidOrderOperationException("Order must have at least one item.");
 
         Status = OrderStatus.Confirmed;
@@ -64,7 +64,7 @@ public sealed class Order
 
     public void EnsureHasItems()
     {
-        if (!_items.Any())
+        if (_items.Count == 0)
             throw new OrderValidationException("An order must have at least one item.");
     }
 

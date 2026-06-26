@@ -5,10 +5,8 @@ using OrderManagement.Infrastructure.Persistence.Configurations;
 
 namespace OrderManagement.Infrastructure.Persistence;
 
-public sealed class AppDbContext : DbContext, IUnitOfWork
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IUnitOfWork
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 

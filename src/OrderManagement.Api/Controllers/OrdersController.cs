@@ -12,22 +12,15 @@ namespace OrderManagement.Api.Controllers;
 [Route("api/orders")]
 [Authorize]
 [Produces("application/json")]
-public sealed class OrdersController : ControllerBase
+public sealed class OrdersController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator;
-
-    public OrdersController(IMediator mediator)
-    {
-        _mediator = mediator;
-    }
-
     [HttpPost]
     [ProducesResponseType(typeof(CreateOrderResult), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> CreateOrder([FromBody] CreateOrderCommand command, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(command, cancellationToken);
+        var result = await mediator.Send(command, cancellationToken);
         return CreatedAtAction(nameof(GetOrderById), new { id = result.OrderId }, result);
     }
 
@@ -36,7 +29,7 @@ public sealed class OrdersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> GetOrders([FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken cancellationToken = default)
     {
-        var result = await _mediator.Send(new GetOrdersQuery(page, pageSize), cancellationToken);
+        var result = await mediator.Send(new GetOrdersQuery(page, pageSize), cancellationToken);
         return Ok(result);
     }
 
@@ -46,7 +39,7 @@ public sealed class OrdersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetOrderById([FromRoute] Guid id, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new GetOrderByIdQuery(id), cancellationToken);
+        var result = await mediator.Send(new GetOrderByIdQuery(id), cancellationToken);
         return Ok(result);
     }
 
@@ -57,7 +50,7 @@ public sealed class OrdersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
     public async Task<IActionResult> CancelOrder([FromRoute] Guid id, CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new CancelOrderCommand(id), cancellationToken);
+        var result = await mediator.Send(new CancelOrderCommand(id), cancellationToken);
         return Ok(result);
     }
 }

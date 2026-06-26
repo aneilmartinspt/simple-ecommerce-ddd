@@ -17,26 +17,18 @@ public sealed class CancelOrderCommandValidator : AbstractValidator<CancelOrderC
     }
 }
 
-public sealed class CancelOrderCommandHandler : IRequestHandler<CancelOrderCommand, CancelOrderResult>
+public sealed class CancelOrderCommandHandler(IOrderRepository orderRepository, IUnitOfWork unitOfWork)
+    : IRequestHandler<CancelOrderCommand, CancelOrderResult>
 {
-    private readonly IOrderRepository _orderRepository;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public CancelOrderCommandHandler(IOrderRepository orderRepository, IUnitOfWork unitOfWork)
-    {
-        _orderRepository = orderRepository;
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<CancelOrderResult> Handle(CancelOrderCommand request, CancellationToken cancellationToken)
     {
-        var order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken)
+        var order = await orderRepository.GetByIdAsync(request.OrderId, cancellationToken)
             ?? throw new OrderNotFoundException(request.OrderId);
 
         order.Cancel();
 
-        await _orderRepository.UpdateAsync(order, cancellationToken);
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        await orderRepository.UpdateAsync(order, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return new CancelOrderResult(order.Id, order.Status.ToString());
     }

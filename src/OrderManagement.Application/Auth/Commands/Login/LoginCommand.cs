@@ -17,17 +17,10 @@ public sealed class LoginCommandValidator : AbstractValidator<LoginCommand>
     }
 }
 
-public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, LoginResult>
+public sealed class LoginCommandHandler(IJwtTokenService jwtTokenService) : IRequestHandler<LoginCommand, LoginResult>
 {
     private const string FixedEmail = "dev@martech.com";
     private const string FixedPassword = "Senha@123";
-
-    private readonly IJwtTokenService _jwtTokenService;
-
-    public LoginCommandHandler(IJwtTokenService jwtTokenService)
-    {
-        _jwtTokenService = jwtTokenService;
-    }
 
     public Task<LoginResult> Handle(LoginCommand request, CancellationToken cancellationToken)
     {
@@ -37,7 +30,7 @@ public sealed class LoginCommandHandler : IRequestHandler<LoginCommand, LoginRes
             throw new UnauthorizedAccessException("Invalid credentials.");
         }
 
-        var token = _jwtTokenService.GenerateToken(request.Email, "User");
+        var token = jwtTokenService.GenerateToken(request.Email, "User");
         return Task.FromResult(new LoginResult(token, request.Email));
     }
 }
