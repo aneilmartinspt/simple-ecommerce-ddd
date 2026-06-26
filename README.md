@@ -110,6 +110,16 @@ Senha: Senha@123
 
 ### Exemplo de login
 
+Exemplo local (profile `OrderManagement.Api`):
+
+```bash
+curl -X POST http://localhost:53465/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"dev@martech.com","password":"Senha@123"}'
+```
+
+Exemplo via Docker:
+
 ```bash
 curl -X POST http://localhost:8080/auth/login \
   -H "Content-Type: application/json" \
@@ -117,6 +127,23 @@ curl -X POST http://localhost:8080/auth/login \
 ```
 
 ### Exemplo de criação de pedido
+
+Exemplo local (profile `OrderManagement.Api`):
+
+```bash
+curl -X POST http://localhost:53465/api/orders \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer {TOKEN}" \
+  -d '{
+    "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "items": [
+      { "productName": "Produto A", "quantity": 2, "unitPrice": 49.90 },
+      { "productName": "Produto B", "quantity": 1, "unitPrice": 99.00 }
+    ]
+  }'
+```
+
+Exemplo via Docker:
 
 ```bash
 curl -X POST http://localhost:8080/api/orders \
@@ -163,7 +190,9 @@ dotnet test
 dotnet test --collect:"XPlat Code Coverage"
 ```
 
-Os testes unitários cobrem:
+Cobertura atual de testes:
+
+Unitários:
 
 - `OrderEntityTests` — regras de negócio do agregado Order
 - `CreateOrderCommandHandlerTests` — handler de criação de pedido
@@ -171,6 +200,9 @@ Os testes unitários cobrem:
 - `GetOrderByIdQueryHandlerTests` — handler de consulta por ID
 - `GetOrdersQueryHandlerTests` — handler de listagem paginada
 - `LoginCommandHandlerTests` — handler de autenticação
+
+Integração:
+
 - `AuthLoginIntegrationTests` — teste de integração via `WebApplicationFactory`
 
 ## Regras de Negócio
@@ -210,5 +242,6 @@ src/
 tests/
   OrderManagement.UnitTests/
     Auth/              # LoginCommandHandlerTests
-    Orders/            # CreateOrder, CancelOrder, GetOrderById, Entity tests
+    Integration/       # AuthLoginIntegrationTests
+    Orders/            # CreateOrder, CancelOrder, GetOrderById, GetOrders, Entity tests
 ```
