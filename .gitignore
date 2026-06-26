@@ -1,0 +1,36 @@
+## .NET
+*.user
+*.suo
+.vs/
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+
+## NuGet
+*.nupkg
+.nuget/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+## Test results
+TestResults/
+coverage/
+*.coveragexml
+
+## Secrets
+appsettings.*.local.json
+*.pfx
+
+## Docker
+.dockerignore
