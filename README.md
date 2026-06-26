@@ -186,7 +186,6 @@ src/
     Entities/          # Order, OrderItem
     Enums/             # OrderStatus
     Exceptions/        # DomainExceptions
-    ValueObjects/      # Money
 
   OrderManagement.Application/
     Auth/Commands/     # LoginCommand
