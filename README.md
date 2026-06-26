@@ -42,6 +42,12 @@ dotnet restore
 
 ### 2. Aplicar migrations (opcional — aplicadas automaticamente na inicialização)
 
+Caso o comando `dotnet ef` não seja encontrado, instale a ferramenta global:
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
 ```bash
 dotnet ef database update --project src/OrderManagement.Infrastructure --startup-project src/OrderManagement.Api
 ```
