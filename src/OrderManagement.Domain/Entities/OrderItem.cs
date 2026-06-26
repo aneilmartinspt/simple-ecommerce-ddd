@@ -1,5 +1,4 @@
 using OrderManagement.Domain.Exceptions;
-using OrderManagement.Domain.ValueObjects;
 
 namespace OrderManagement.Domain.Entities;
 
